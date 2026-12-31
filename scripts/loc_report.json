@@ -1,29 +1,29 @@
 {
-  "total_files": 165,
-  "total_lines": 14235,
-  "total_non_blank_loc": 12695,
+  "total_files": 314,
+  "total_lines": 19266,
+  "total_non_blank_loc": 17036,
   "target_loc": 100000,
   "target_reached": false,
   "by_bucket_non_blank": {
-    "infrastructure": 124,
-    "documentation": 100,
-    "backend": 3894,
-    "frontend": 5300,
-    "ml_engine": 2266,
-    "scripts_and_root": 796,
-    "tests": 215
+    "documentation": 266,
+    "infrastructure": 142,
+    "backend": 4390,
+    "frontend": 7321,
+    "tests": 1095,
+    "ml_engine": 2776,
+    "scripts_and_root": 1046
   },
   "by_extension_non_blank": {
-    ".yml": 97,
-    ".md": 71,
-    ".py": 7171,
+    ".md": 237,
+    ".yml": 115,
+    ".py": 9178,
     ".txt": 29,
     ".dockerfile": 27,
+    ".json": 96,
     ".html": 16,
-    ".json": 60,
+    ".ts": 1199,
     ".js": 6,
-    ".ts": 642,
-    ".tsx": 4525,
+    ".tsx": 6082,
     ".css": 51
   }
 }
