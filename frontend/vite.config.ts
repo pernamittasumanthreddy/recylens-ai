@@ -19,5 +19,18 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     sourcemap: false,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          react_vendor: ['react', 'react-dom', 'react-router-dom'],
+          charts_vendor: ['recharts'],
+          motion_vendor: ['framer-motion', 'gsap'],
+          icons_vendor: ['lucide-react'],
+        },
+      },
+    },
+  },
+  test: {
+    exclude: ['node_modules/**', 'dist/**', 'e2e/**'],
   },
 });
