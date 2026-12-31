@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.sqlite3
+db.sqlite3
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/build/
+frontend/.vite/
+frontend/coverage/
+frontend/playwright-report/
+frontend/test-results/
+*.local
+
+# Environment
+.env
+.env.local
+.env.production
+
+# Local runtime uploads & generated reports (keep .gitkeep)
+storage/material_images/*
+!storage/material_images/.gitkeep
+storage/reports/*
+!storage/reports/.gitkeep
+
+# Generated large ML binaries (keep metadata JSON & small dev models optional)
+ml_engine/trained_models/*.pt
+ml_engine/trained_models/*.pth
+ml_engine/trained_models/*.h5
+ml_engine/trained_models/*.keras
+ml_engine/experiments/*.tmp
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

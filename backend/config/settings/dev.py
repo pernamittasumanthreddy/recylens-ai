@@ -1,0 +1,6 @@
+"""Development settings for RecycLens AI."""
+
+from .base import *  # noqa: F403, F401
+
+DEBUG = True
+CORS_ALLOW_ALL_ORIGINS = False

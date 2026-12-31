@@ -1,0 +1,350 @@
+{
+  "schema_version": "1.0",
+  "classification": {
+    "active_version": "cls-20261231-041000",
+    "models": [
+      {
+        "version": "cls-20261231-041000",
+        "artifact_path": "C:\\Users\\BABI\\Desktop\\elevateiq\\recylens ai\\ml_engine\\utils\\trained_models\\cls-20261231-041000.joblib",
+        "algorithm": "NumPy CNN + OpenCV Descriptor Hybrid Ensemble",
+        "metrics": {
+          "accuracy": 0.9706,
+          "precision_macro": 0.9722,
+          "recall_macro": 0.9722,
+          "f1_macro": 0.9697,
+          "f1_weighted": 0.9706,
+          "top2_accuracy": 1.0,
+          "class_names": [
+            "plastic",
+            "metals",
+            "paper",
+            "glass",
+            "electronic_waste",
+            "other_recyclables"
+          ],
+          "confusion_matrix": [
+            [
+              5,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              5,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              6,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              5,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              6,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              6
+            ]
+          ],
+          "classification_report": {
+            "plastic": {
+              "precision": 0.8333333333333334,
+              "recall": 1.0,
+              "f1-score": 0.9090909090909091,
+              "support": 5.0
+            },
+            "metals": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 5.0
+            },
+            "paper": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 6.0
+            },
+            "glass": {
+              "precision": 1.0,
+              "recall": 0.8333333333333334,
+              "f1-score": 0.9090909090909091,
+              "support": 6.0
+            },
+            "electronic_waste": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 6.0
+            },
+            "other_recyclables": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 6.0
+            },
+            "accuracy": 0.9705882352941176,
+            "macro avg": {
+              "precision": 0.9722222222222223,
+              "recall": 0.9722222222222223,
+              "f1-score": 0.9696969696969697,
+              "support": 34.0
+            },
+            "weighted avg": {
+              "precision": 0.9754901960784315,
+              "recall": 0.9705882352941176,
+              "f1-score": 0.9705882352941176,
+              "support": 34.0
+            }
+          },
+          "sample_count": 34,
+          "cnn_only_accuracy": 0.9118,
+          "cnn_only_f1_macro": 0.9047,
+          "training_history": {
+            "train_loss": [
+              1.293,
+              0.7838,
+              0.7143,
+              0.5966,
+              0.7243,
+              0.6093,
+              0.476,
+              0.4757,
+              0.4553,
+              0.3968,
+              0.3894,
+              0.3794,
+              0.379,
+              0.3285
+            ],
+            "train_accuracy": [
+              0.5,
+              0.7313,
+              0.7388,
+              0.7985,
+              0.7351,
+              0.7388,
+              0.8358,
+              0.8358,
+              0.8321,
+              0.8619,
+              0.8694,
+              0.8619,
+              0.8731,
+              0.8769
+            ],
+            "val_loss": [
+              0.701,
+              0.6342,
+              0.4845,
+              0.4482,
+              0.4752,
+              0.3524,
+              0.3665,
+              0.2985,
+              0.3037,
+              0.3257,
+              0.286,
+              0.249,
+              0.2441,
+              0.2474
+            ],
+            "val_accuracy": [
+              0.7647,
+              0.7353,
+              0.8529,
+              0.8235,
+              0.8824,
+              0.8824,
+              0.8529,
+              0.9118,
+              0.8824,
+              0.9412,
+              0.8824,
+              0.9412,
+              0.9118,
+              0.9118
+            ]
+          },
+          "dataset_distribution": {
+            "plastic": 28,
+            "metals": 28,
+            "paper": 28,
+            "glass": 28,
+            "electronic_waste": 28,
+            "other_recyclables": 28
+          },
+          "augmented_train_count": 268,
+          "held_out_test_count": 34,
+          "is_development_data": true,
+          "dataset_source": "ml_engine/datasets/sample_images (synthetic development data)"
+        },
+        "dataset_source": "ml_engine/datasets/sample_images (synthetic development data)",
+        "is_development_data": true,
+        "registered_at": "2026-12-31T04:10:45.871626+00:00",
+        "extra": {
+          "class_names": [
+            "plastic",
+            "metals",
+            "paper",
+            "glass",
+            "electronic_waste",
+            "other_recyclables"
+          ],
+          "dataset_distribution": {
+            "plastic": 28,
+            "metals": 28,
+            "paper": 28,
+            "glass": 28,
+            "electronic_waste": 28,
+            "other_recyclables": 28
+          },
+          "blend_weights": {
+            "cnn": 0.25,
+            "random_forest": 0.4,
+            "extra_trees": 0.35
+          }
+        }
+      }
+    ]
+  },
+  "regression": {
+    "active_version": "reg-20261231-041045",
+    "models": [
+      {
+        "version": "reg-20261231-041045",
+        "artifact_path": "C:\\Users\\BABI\\Desktop\\elevateiq\\recylens ai\\ml_engine\\utils\\trained_models\\reg-20261231-041045.joblib",
+        "algorithm": "Linear Regression",
+        "metrics": {
+          "selected_key": "linear_regression",
+          "selected_name": "Linear Regression",
+          "selection_explanation": "Selected Linear Regression because it achieved the highest 5-fold cross-validated R\u00b2 (0.9973 \u00b1 0.0012) with test RMSE of $4.97 and MAE of $2.09. Outperformed runner-up Gradient Boosting Regressor (CV R\u00b2 0.9888, RMSE $7.87).",
+          "best_metrics": {
+            "key": "linear_regression",
+            "name": "Linear Regression",
+            "mae": 2.0901,
+            "mse": 24.6857,
+            "rmse": 4.9685,
+            "r2_score": 0.9991,
+            "cv_r2_mean": 0.9973,
+            "cv_r2_std": 0.0012,
+            "cv_mae_mean": 3.8891,
+            "cv_mae_std": 0.9387,
+            "cv_folds": 5,
+            "residual_std": 4.8235
+          },
+          "comparison": [
+            {
+              "key": "linear_regression",
+              "name": "Linear Regression",
+              "mae": 2.0901,
+              "mse": 24.6857,
+              "rmse": 4.9685,
+              "r2_score": 0.9991,
+              "cv_r2_mean": 0.9973,
+              "cv_r2_std": 0.0012,
+              "cv_mae_mean": 3.8891,
+              "cv_mae_std": 0.9387,
+              "cv_folds": 5,
+              "residual_std": 4.8235
+            },
+            {
+              "key": "gradient_boosting",
+              "name": "Gradient Boosting Regressor",
+              "mae": 1.8123,
+              "mse": 61.9626,
+              "rmse": 7.8716,
+              "r2_score": 0.9977,
+              "cv_r2_mean": 0.9888,
+              "cv_r2_std": 0.0068,
+              "cv_mae_mean": 4.6474,
+              "cv_mae_std": 1.2121,
+              "cv_folds": 5,
+              "residual_std": 7.8212
+            },
+            {
+              "key": "random_forest",
+              "name": "Random Forest Regressor",
+              "mae": 1.7728,
+              "mse": 56.7192,
+              "rmse": 7.5312,
+              "r2_score": 0.9979,
+              "cv_r2_mean": 0.9805,
+              "cv_r2_std": 0.0174,
+              "cv_mae_mean": 5.1741,
+              "cv_mae_std": 1.4025,
+              "cv_folds": 5,
+              "residual_std": 7.5065
+            },
+            {
+              "key": "xgboost",
+              "name": "XGBoost Regressor",
+              "mae": 2.5563,
+              "mse": 239.3802,
+              "rmse": 15.4719,
+              "r2_score": 0.9912,
+              "cv_r2_mean": 0.9786,
+              "cv_r2_std": 0.0151,
+              "cv_mae_mean": 5.8392,
+              "cv_mae_std": 2.3037,
+              "cv_folds": 5,
+              "residual_std": 15.4459
+            },
+            {
+              "key": "decision_tree",
+              "name": "Decision Tree Regressor",
+              "mae": 2.2826,
+              "mse": 102.186,
+              "rmse": 10.1087,
+              "r2_score": 0.9962,
+              "cv_r2_mean": 0.9693,
+              "cv_r2_std": 0.0147,
+              "cv_mae_mean": 7.2662,
+              "cv_mae_std": 1.8832,
+              "cv_folds": 5,
+              "residual_std": 10.0537
+            }
+          ],
+          "sample_count": 2400,
+          "train_count": 1920,
+          "test_count": 480,
+          "is_development_data": true,
+          "dataset_source": "synthetic_valuation_data.csv (labelled synthetic development dataset)"
+        },
+        "dataset_source": "synthetic_valuation_data.csv (labelled synthetic development dataset)",
+        "is_development_data": true,
+        "registered_at": "2026-12-31T04:12:43.930540+00:00",
+        "extra": {
+          "selected_key": "linear_regression",
+          "comparison_count": 5
+        }
+      }
+    ]
+  }
+}

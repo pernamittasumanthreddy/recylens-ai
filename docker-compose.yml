@@ -1,0 +1,64 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: recyclens-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-recyclens_ai}
+      POSTGRES_USER: ${POSTGRES_USER:-recyclens}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-recyclens_local_password}
+    volumes:
+      - recyclens_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-recyclens} -d ${POSTGRES_DB:-recyclens_ai}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: recyclens-redis
+    command: ["redis-server", "--appendonly", "yes"]
+
+  backend:
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+    container_name: recyclens-backend
+    environment:
+      DB_ENGINE: postgresql
+      POSTGRES_DB: ${POSTGRES_DB:-recyclens_ai}
+      POSTGRES_USER: ${POSTGRES_USER:-recyclens}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-recyclens_local_password}
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-recyclens-change-in-production}
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,backend
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/1
+    volumes:
+      - ./storage:/app/storage
+      - ./ml_engine/trained_models:/app/ml_engine/trained_models
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    command: >
+      sh -c "python backend/manage.py migrate &&
+             python scripts/seed_database.py &&
+             python backend/manage.py runserver 0.0.0.0:8000"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/frontend.Dockerfile
+    container_name: recyclens-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  recyclens_pgdata:
