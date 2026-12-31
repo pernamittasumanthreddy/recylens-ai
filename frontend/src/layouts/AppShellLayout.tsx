@@ -5,6 +5,7 @@ import {
   BarChart3,
   Bell,
   Boxes,
+  Building2,
   Cpu,
   Database,
   DollarSign,
@@ -13,11 +14,14 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  MessageSquareText,
   ScanLine,
   Settings,
+  Settings2,
   Shield,
   TrendingUp,
   User as UserIcon,
+  Users,
   X,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -46,7 +50,11 @@ const PRIMARY_NAV: NavItem[] = [
 const SECONDARY_NAV: NavItem[] = [
   { to: '/rates', label: 'Material Rates', icon: BarChart3 },
   { to: '/datasets', label: 'Datasets', icon: Database },
+  { to: '/feedback', label: 'Prediction Feedback', icon: MessageSquareText },
+  { to: '/organizations', label: 'Organizations', icon: Building2 },
+  { to: '/users', label: 'Users & Roles', icon: Users, adminOnly: true },
   { to: '/audit', label: 'Audit Logs', icon: Shield, adminOnly: true },
+  { to: '/system-config', label: 'System Config', icon: Settings2, adminOnly: true },
   { to: '/settings', label: 'Settings', icon: Settings },
 ];
 
